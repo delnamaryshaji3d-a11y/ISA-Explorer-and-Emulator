@@ -1,0 +1,30 @@
+#001 PC=000 [6005] LDI R0, 5          | R0: 0->5
+#002 PC=001 [6200] LDI R1, 0          | 
+#003 PC=002 [1240] ADD R1, R1, R0     | R1: 0->5
+#004 PC=003 [71FF] ADDI R0, -1        | R0: 5->4
+#005 PC=004 [C002] JNZ R0, 2          | taken -> 2
+#006 PC=002 [1240] ADD R1, R1, R0     | R1: 5->9
+#007 PC=003 [71FF] ADDI R0, -1        | R0: 4->3
+#008 PC=004 [C002] JNZ R0, 2          | taken -> 2
+#009 PC=002 [1240] ADD R1, R1, R0     | R1: 9->12
+#010 PC=003 [71FF] ADDI R0, -1        | R0: 3->2
+#011 PC=004 [C002] JNZ R0, 2          | taken -> 2
+#012 PC=002 [1240] ADD R1, R1, R0     | R1: 12->14
+#013 PC=003 [71FF] ADDI R0, -1        | R0: 2->1
+#014 PC=004 [C002] JNZ R0, 2          | taken -> 2
+#015 PC=002 [1240] ADD R1, R1, R0     | R1: 14->15
+#016 PC=003 [71FF] ADDI R0, -1        | R0: 1->0
+#017 PC=004 [C002] JNZ R0, 2          | not taken
+#018 PC=005 [9264] STORE R1, 100      | MEM[100] <- 15
+#019 PC=006 [F000] HALT               | CPU halted
+
+Registers:
+  R0 =      0 (0x0000, signed 0)
+  R1 =     15 (0x000F, signed 15)
+  R2 =      0 (0x0000, signed 0)
+  R3 =      0 (0x0000, signed 0)
+  R4 =      0 (0x0000, signed 0)
+  R5 =      0 (0x0000, signed 0)
+  R6 =      0 (0x0000, signed 0)
+  R7 =      0 (0x0000, signed 0)
+PC = 7   Flags: Z=1 N=0

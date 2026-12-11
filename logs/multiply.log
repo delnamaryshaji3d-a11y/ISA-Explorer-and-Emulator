@@ -1,0 +1,45 @@
+#001 PC=000 [6006] LDI R0, 6          | R0: 0->6
+#002 PC=001 [6207] LDI R1, 7          | R1: 0->7
+#003 PC=002 [6400] LDI R2, 0          | 
+#004 PC=003 [B207] JZ R1, 7           | not taken
+#005 PC=004 [1480] ADD R2, R2, R0     | R2: 0->6
+#006 PC=005 [73FF] ADDI R1, -1        | R1: 7->6
+#007 PC=006 [A003] JMP 3              | jump to 3
+#008 PC=003 [B207] JZ R1, 7           | not taken
+#009 PC=004 [1480] ADD R2, R2, R0     | R2: 6->12
+#010 PC=005 [73FF] ADDI R1, -1        | R1: 6->5
+#011 PC=006 [A003] JMP 3              | jump to 3
+#012 PC=003 [B207] JZ R1, 7           | not taken
+#013 PC=004 [1480] ADD R2, R2, R0     | R2: 12->18
+#014 PC=005 [73FF] ADDI R1, -1        | R1: 5->4
+#015 PC=006 [A003] JMP 3              | jump to 3
+#016 PC=003 [B207] JZ R1, 7           | not taken
+#017 PC=004 [1480] ADD R2, R2, R0     | R2: 18->24
+#018 PC=005 [73FF] ADDI R1, -1        | R1: 4->3
+#019 PC=006 [A003] JMP 3              | jump to 3
+#020 PC=003 [B207] JZ R1, 7           | not taken
+#021 PC=004 [1480] ADD R2, R2, R0     | R2: 24->30
+#022 PC=005 [73FF] ADDI R1, -1        | R1: 3->2
+#023 PC=006 [A003] JMP 3              | jump to 3
+#024 PC=003 [B207] JZ R1, 7           | not taken
+#025 PC=004 [1480] ADD R2, R2, R0     | R2: 30->36
+#026 PC=005 [73FF] ADDI R1, -1        | R1: 2->1
+#027 PC=006 [A003] JMP 3              | jump to 3
+#028 PC=003 [B207] JZ R1, 7           | not taken
+#029 PC=004 [1480] ADD R2, R2, R0     | R2: 36->42
+#030 PC=005 [73FF] ADDI R1, -1        | R1: 1->0
+#031 PC=006 [A003] JMP 3              | jump to 3
+#032 PC=003 [B207] JZ R1, 7           | taken -> 7
+#033 PC=007 [9465] STORE R2, 101      | MEM[101] <- 42
+#034 PC=008 [F000] HALT               | CPU halted
+
+Registers:
+  R0 =      6 (0x0006, signed 6)
+  R1 =      0 (0x0000, signed 0)
+  R2 =     42 (0x002A, signed 42)
+  R3 =      0 (0x0000, signed 0)
+  R4 =      0 (0x0000, signed 0)
+  R5 =      0 (0x0000, signed 0)
+  R6 =      0 (0x0000, signed 0)
+  R7 =      0 (0x0000, signed 0)
+PC = 9   Flags: Z=1 N=0

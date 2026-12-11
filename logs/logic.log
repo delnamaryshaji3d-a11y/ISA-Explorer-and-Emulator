@@ -1,0 +1,20 @@
+#001 PC=000 [600C] LDI R0, 12         | R0: 0->12
+#002 PC=001 [620A] LDI R1, 10         | R1: 0->10
+#003 PC=002 [3408] AND R2, R0, R1     | R2: 0->8
+#004 PC=003 [4608] OR R3, R0, R1      | R3: 0->14
+#005 PC=004 [5808] XOR R4, R0, R1     | R4: 0->6
+#006 PC=005 [2A40] SUB R5, R1, R0     | R5: 0->65534
+#007 PC=006 [9666] STORE R3, 102      | MEM[102] <- 14
+#008 PC=007 [8C66] LOAD R6, 102       | R6: 0->14, read MEM[102]
+#009 PC=008 [F000] HALT               | CPU halted
+
+Registers:
+  R0 =     12 (0x000C, signed 12)
+  R1 =     10 (0x000A, signed 10)
+  R2 =      8 (0x0008, signed 8)
+  R3 =     14 (0x000E, signed 14)
+  R4 =      6 (0x0006, signed 6)
+  R5 =  65534 (0xFFFE, signed -2)
+  R6 =     14 (0x000E, signed 14)
+  R7 =      0 (0x0000, signed 0)
+PC = 9   Flags: Z=0 N=1
